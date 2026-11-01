@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <circle cx="24" cy="24" r="23" fill="#FAF9F6" stroke="#EAE6DC" stroke-width="1"/>
+  <!-- Elegant geometric egg contour -->
+  <path d="M24 8C17 8 13 16 13 26C13 33.732 17.925 39 24 39C30.075 39 35 33.732 35 26C35 16 31 8 24 8Z" fill="#F5C542"/>
+  <!-- Minimalist white yolk crescent highlight -->
+  <path d="M22 14C18 17 17 23 17 27C17 31 19 34 22 35C20 33 19 29 19 26C19 21 21 17 22 14Z" fill="#FFF9E6" opacity="0.8"/>
+  <circle cx="27" cy="26" r="4.5" fill="#E2AF24" opacity="0.6"/>
+</svg>
