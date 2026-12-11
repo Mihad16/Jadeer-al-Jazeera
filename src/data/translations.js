@@ -199,19 +199,30 @@ export const translations = {
     },
     distribution: {
       eyebrow: "Our Distribution",
-      title: "Ajman Business Focus Serving the UAE Market",
+      title: "Serving Businesses Across the UAE",
       subtitle:
-        "With our primary business focus in Ajman, Jadeed Al Jazeera Egg Trading LLC supports wholesale buyers across the United Arab Emirates.",
-      focusTitle: "Ajman Operations & Stock Readiness",
-      focusDesc:
-        "Our Ajman business focus enables responsive inventory management, careful order preparation, and reliable wholesale coordination for commercial customers.",
-      marketTitle: "Serving UAE Commercial Buyers",
-      marketDesc:
-        "We partner with restaurants, hotels, grocery shops, supermarkets, wholesalers, food distributors, and catering businesses looking for a dependable UAE egg supplier.",
-      highlights: [
-        "Ajman-focused wholesale egg trading and stock management",
-        "Flexible order quantities from master cases to palletized loads",
-        "Dedicated B2B coordination for recurring supply schedules",
+        "Jadeed Al Jazeera Egg Trading LLC focuses on supplying quality eggs to business customers across Ajman, Sharjah and Ras Al Khaimah.",
+      mapTitle: "Target Distribution Focus",
+      mapSubtitle: "Ajman • Sharjah • Ras Al Khaimah",
+      locations: [
+        {
+          id: "ajman",
+          name: "Ajman",
+          tag: "Primary Focus",
+          desc: "Supporting restaurants, hotels, grocery shops, supermarkets, and catering businesses across Ajman with reliable wholesale egg supply.",
+        },
+        {
+          id: "sharjah",
+          name: "Sharjah",
+          tag: "Key Distribution Area",
+          desc: "Supplying commercial food buyers, retailers, and hospitality kitchens across Sharjah with consistent grade quality and packaging.",
+        },
+        {
+          id: "rak",
+          name: "Ras Al Khaimah",
+          tag: "Key Distribution Area",
+          desc: "Serving wholesale customers, hospitality venues, and food businesses in Ras Al Khaimah with dependable egg sourcing and delivery.",
+        },
       ],
     },
     contact: {
@@ -472,19 +483,30 @@ export const translations = {
     },
     distribution: {
       eyebrow: "التوزيع",
-      title: "تركيز أعمال في عجمان لخدمة السوق الإماراتي",
+      title: "نخدم الشركات في دولة الإمارات",
       subtitle:
-        "مع تركيز أعمالنا الرئيسي في عجمان، تدعم شركة جديد الجزيرة لتجارة البيض ذ.م.م المشترين التجاريين في دولة الإمارات العربية المتحدة.",
-      focusTitle: "عمليات عجمان وجاهزية المخزون",
-      focusDesc:
-        "يتيح تركيز أعمالنا في عجمان إدارة مرنة للمخزون وتجهيزاً دقيقاً للطلبات وتنسيقاً موثوقاً لتجارة الجملة.",
-      marketTitle: "خدمة المشترين التجاريين في الإمارات",
-      marketDesc:
-        "نتعاون مع المطاعم والفنادق ومحلات البقالة والسوبرماركت وتجار الجملة وموزعي الأغذية وشركات التموين الباحثين عن مورد بيض موثوق.",
-      highlights: [
-        "تجارة بيض بالجملة وإدارة مخزون بتركيز في عجمان",
-        "مرونة في الكميات من الصناديق الرئيسية حتى الطبالي",
-        "تنسيق مخصص لقطاع الأعمال وجداول التوريد المستمرة",
+        "تركز شركة جديد الجزيرة لتجارة البيض ذ.م.م على توريد البيض عالي الجودة للعملاء التجاريين في عجمان والشارقة ورأس الخيمة.",
+      mapTitle: "نطاق التوزيع المستهدف",
+      mapSubtitle: "عجمان • الشارقة • رأس الخيمة",
+      locations: [
+        {
+          id: "ajman",
+          name: "عجمان",
+          tag: "التركيز الرئيسي",
+          desc: "تزويد المطاعم والفنادق ومحلات البقالة والسوبرماركت وشركات التموين في عجمان بإمداد منتظم من البيض بالجملة.",
+        },
+        {
+          id: "sharjah",
+          name: "الشارقة",
+          tag: "منطقة توزيع رئيسية",
+          desc: "خدمة المشترين التجاريين ومتاجر التجزئة ومطابخ الضيافة في الشارقة بجودة ثابتة وتعبئة موثوقة.",
+        },
+        {
+          id: "rak",
+          name: "رأس الخيمة",
+          tag: "منطقة توزيع رئيسية",
+          desc: "توريد البيض بالجملة للعملاء التجاريين وقطاع الضيافة والأعمال الغذائية في رأس الخيمة.",
+        },
       ],
     },
     contact: {
