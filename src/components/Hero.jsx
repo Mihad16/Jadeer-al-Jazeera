@@ -1,150 +1,192 @@
-import { motion } from 'framer-motion';
-import { ShieldCheck, Snowflake, Truck, Award, ArrowDown, ChevronRight } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, PackageCheck, Building2, ShieldCheck, Truck } from 'lucide-react';
+import { EDITORIAL_EASE } from '../utils/motion';
 
-export default function Hero({ t, onOpenQuote }) {
-  const statIcons = [Award, Snowflake, Truck, ShieldCheck];
+export default function Hero({ t }) {
+  const sectionRef = useRef(null);
+  const highlightIcons = [Building2, PackageCheck, ShieldCheck, Truck];
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const words = t.hero.heading.split(' ');
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Subtle background ambient mesh */}
-      <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-yolk-300/15 rounded-full blur-[140px]" />
-      </div>
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-charcoal-950 text-white"
+    >
+      {/* Full-width Background Photography with Cinematic Zoom & Subtle Parallax */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
+        <motion.img
+          src="/assets/images/hero-eggs.jpg"
+          alt="Wholesale fresh eggs and packaging at Jadeed Al Jazeera Egg Trading LLC"
+          initial={{ scale: 1.09, opacity: 0.25 }}
+          animate={{ scale: 1, opacity: 0.45 }}
+          transition={{ duration: 1.4, ease: EDITORIAL_EASE }}
+          className="w-full h-full object-cover object-center"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/95 via-charcoal-950/80 to-charcoal-950/55 rtl:bg-gradient-to-l" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-charcoal-950/40" />
+      </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Editorial Headline & Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Top Badge */}
+      {/* Subtle Floating Decorative Ambient Shape */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ y: [0, -14, 0], opacity: [0.16, 0.24, 0.16] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-20 right-1/4 w-80 h-80 rounded-full bg-yolk-400/20 blur-[110px] pointer-events-none z-0"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Primary Hero Copy */}
+          <div className="lg:col-span-7 space-y-6">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-200 border border-charcoal-200/70 text-xs font-medium text-charcoal-700 w-fit mb-6"
+              transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-yolk-400/40 text-xs font-medium text-yolk-300"
             >
-              <span className="w-2 h-2 rounded-full bg-yolk-500 animate-pulse" />
-              <span className="tracking-wide">{t.hero.badge}</span>
+              <span className="w-2 h-2 rounded-full bg-yolk-400 animate-pulse" />
+              <span>{t.hero.badge}</span>
             </motion.div>
 
-            {/* Main Editorial Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-normal tracking-tight text-charcoal leading-[1.08] mb-6"
-            >
-              <span className="block">{t.hero.headingLine1}</span>
-              <span className="block italic text-charcoal-900 font-light underline decoration-yolk-400/80 decoration-4 underline-offset-8">
-                {t.hero.headingLine2}
-              </span>
-            </motion.h1>
+            {/* Staggered Word-by-Word Headline Reveal */}
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-white flex flex-wrap gap-x-3 gap-y-1">
+              {words.map((word, idx) => (
+                <span key={`${word}-${idx}`} className="inline-block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '100%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.08 + idx * 0.055,
+                      ease: EDITORIAL_EASE,
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-            {/* Subheading */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-base sm:text-lg text-charcoal-600 font-light max-w-2xl leading-relaxed mb-9"
+              transition={{ duration: 0.65, delay: 0.35, ease: EDITORIAL_EASE }}
+              className="text-base sm:text-lg text-charcoal-200 font-light max-w-2xl leading-relaxed"
             >
               {t.hero.description}
             </motion.p>
 
-            {/* Action Buttons */}
+            {/* Interactive CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-4 mb-14"
+              transition={{ duration: 0.65, delay: 0.45, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="bg-charcoal text-white hover:bg-charcoal-900 px-7 py-3.5 text-sm uppercase tracking-widest font-semibold rounded-xs transition-all shadow-md hover:shadow-lg flex items-center gap-2 border border-charcoal group"
+              <motion.a
+                href="#products"
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="inline-flex items-center gap-2 bg-yolk-400 hover:bg-yolk-500 text-charcoal-950 font-semibold text-sm px-6 py-3.5 rounded-md transition-colors shadow-md hover:shadow-gold-glow group"
               >
                 <span>{t.hero.ctaPrimary}</span>
-                <ChevronRight className="w-4 h-4 text-yolk-400 group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1" />
-              </button>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </motion.a>
 
-              <a
-                href="#products"
-                className="px-6 py-3.5 text-sm uppercase tracking-widest font-semibold text-charcoal-800 hover:text-charcoal-950 border border-charcoal-300 hover:border-charcoal-700 rounded-xs transition-colors bg-white/40"
+              <motion.a
+                href="#contact"
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm px-6 py-3.5 rounded-md backdrop-blur-sm transition-colors"
               >
-                {t.hero.ctaSecondary}
-              </a>
-            </motion.div>
-
-            {/* Verification Stats Grid */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-charcoal-200/70"
-            >
-              {t.hero.stats.map((stat, idx) => {
-                const Icon = statIcons[idx % statIcons.length];
-                return (
-                  <div key={idx} className="flex flex-col">
-                    <div className="flex items-center gap-1.5 text-yolk-700 mb-1">
-                      <Icon className="w-3.5 h-3.5" />
-                      <span className="font-serif text-xl sm:text-2xl font-bold text-charcoal tracking-tight">
-                        {stat.value}
-                      </span>
-                    </div>
-                    <span className="text-[11px] uppercase tracking-wider text-charcoal-500 font-medium">
-                      {stat.label}
-                    </span>
-                  </div>
-                );
-              })}
+                <span>{t.hero.ctaSecondary}</span>
+              </motion.a>
             </motion.div>
           </div>
 
-          {/* Right Column: Hero Visual Artwork */}
+          {/* Right Visual Collage Card with Gentle Float */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="lg:col-span-5 relative"
+            initial={{ opacity: 0, scale: 0.95, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: EDITORIAL_EASE }}
+            className="lg:col-span-5 hidden sm:block"
           >
-            {/* Outer subtle framed container */}
-            <div className="relative rounded-sm overflow-hidden p-2 bg-white/70 border border-charcoal-200/60 shadow-xl">
-              <div className="relative aspect-4/3 sm:aspect-16/11 overflow-hidden rounded-xs group">
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative rounded-xl overflow-hidden border border-white/15 bg-charcoal-900/60 backdrop-blur-md p-2.5 shadow-2xl"
+            >
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden group">
                 <img
-                  src="/assets/images/hero-eggs.jpg"
-                  alt="Farm Fresh Premium Eggs - Jadeed Al Jazeera"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  loading="eager"
+                  src="/assets/images/grading-facility.jpg"
+                  alt="Egg grading and wholesale carton preparation"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-charcoal-950/60 via-transparent to-transparent opacity-60" />
-
-                {/* Floating Authenticity Badge */}
-                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3.5 rounded-xs border border-white/60 shadow-md flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-yolk-100 flex items-center justify-center text-yolk-700 font-bold text-xs">
-                      A+
-                    </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 bg-white/95 text-charcoal px-4 py-3 rounded-lg shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src="/assets/images/logo.jpg"
+                      alt="Jadeed Al Jazeera"
+                      className="w-10 h-10 object-contain rounded-md border border-charcoal-200/70 bg-white p-0.5 shrink-0"
+                    />
                     <div>
                       <p className="text-xs font-bold text-charcoal leading-tight">
-                        Grade A Standard Inspected
+                        Jadeed Al Jazeera Egg Trading LLC
                       </p>
-                      <p className="text-[10px] text-charcoal-500">
-                        Haugh Unit 80+ • 100% Guaranteed Freshness
+                      <p className="text-[11px] text-charcoal-500 mt-0.5">
+                        Ajman Focus • UAE Wholesale Supply
                       </p>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="inline-block text-[10px] uppercase font-semibold text-yolk-800 bg-yolk-200/80 px-2 py-0.5 rounded-xs">
-                      Daily Dispatch
-                    </span>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Decorative minimalist corner element */}
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 border-r-2 border-b-2 border-yolk-400/50 pointer-events-none hidden sm:block" />
+            </motion.div>
           </motion.div>
         </div>
+
+        {/* Bottom Operations Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.55, ease: EDITORIAL_EASE }}
+          className="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {t.hero.highlights.map((item, idx) => {
+            const Icon = highlightIcons[idx % highlightIcons.length];
+            return (
+              <div key={idx} className="flex items-start gap-3 group">
+                <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-yolk-400 shrink-0 group-hover:bg-yolk-400/20 transition-colors">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-charcoal-300 font-medium">
+                    {item.label}
+                  </p>
+                  <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
+                    {item.value}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );

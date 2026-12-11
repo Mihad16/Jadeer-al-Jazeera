@@ -5,9 +5,9 @@
 @layer base {
   :root {
     --bg-warm: #FAF9F6;
-    --text-dark: #202020;
+    --text-dark: #1E242B;
     --color-yolk: #F5C542;
-    --color-muted: #777777;
+    --color-muted: #6B7280;
   }
 
   html {
@@ -17,7 +17,7 @@
 
   body {
     background-color: #FAF9F6;
-    color: #202020;
+    color: #1E242B;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
@@ -60,6 +60,7 @@
   .gold-gradient-text {
     background: linear-gradient(135deg, #202020 0%, #444444 60%, #93660E 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
